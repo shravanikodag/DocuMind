@@ -76,6 +76,72 @@ function Auth({ onLogin })
         
              
     };
+    return(
+         <div className="auth-page">
+      <div className="auth-card">
+        <div className="auth-logo">✦</div>
+        <h1>DocuMind AI</h1>
+        <p>Your intelligent document assistant</p>
+
+        <h2>{isRegister ? "Create Account" : "Welcome Back"}</h2>
+
+        <form onSubmit={handleSubmit}>
+          <label>Username</label>
+          <input
+            type="text"
+            required
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+          />
+
+          <label>Password</label>
+          <input
+            type="password"
+            required
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+
+          {isRegister && (
+            <>
+              <label>Confirm Password</label>
+              <input
+                type="password"
+                required
+                value={confirm}
+                onChange={(e) => setConfirm(e.target.value)}
+              />
+            </>
+          )}
+
+          <button type="submit" disabled={loading}>
+            {loading
+              ? "Please wait..."
+              : isRegister
+              ? "Create Account"
+              : "Login"}
+          </button>
+        </form>
+
+        {message && <p className="auth-message">{message}</p>}
+
+        <p className="auth-switch">
+          {isRegister ? "Already have an account?" : "New user?"}
+          {" "}
+          <button
+            type="button"
+            onClick={() => {
+              setMode(isRegister ? "login" : "register");
+              setMessage("");
+            }}
+          >
+            {isRegister ? "Login" : "Register"}
+          </button>
+        </p>
+      </div>
+    </div>
+
+    );
 }
 
 
