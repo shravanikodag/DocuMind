@@ -43,13 +43,8 @@ class DocumentUploadView(generics.ListCreateAPIView):
             raise ValidationError({"file":str(error)})
         document.status = "completed"
         document.save(update_fields=["status"])
-            
 
         
-
-
-
-
 
 @api_view(["POST"])
 @permission_classes([IsAuthenticated])
