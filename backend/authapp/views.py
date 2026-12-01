@@ -30,6 +30,14 @@ def login_view(request):
         return JsonResponse({"message":"Login successful","user":{"id":user.id,"username":user.username}})
     return JsonResponse({"error":"Invalid username or password!"},status=400)
 
+
+@require_POST
+def logout_view(request):
+    logout(request)
+    return JsonResponse({
+        "message": "Logout successful!"
+    })
+
 @require_GET
 def current_user(request):
     if request.user.is_authenticated:
